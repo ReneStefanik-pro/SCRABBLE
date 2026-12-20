@@ -112,5 +112,11 @@ makeBoard();
 try{let old=JSON.parse(localStorage.getItem('slovne-dlazdice-save'));if(old?.state?.board){state=old.state;bag=old.bag||[];makeBoard();render();$('status').textContent='Obnovená posledná uložená hra.'}}catch(e){}
 if(!state)$('setup').showModal();
 </script>
-</body></html>
+
 <script data-goatcounter="https://renestefanik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+ 
+<script src="online.js"></script>
+</body>
+</html>
+
+
