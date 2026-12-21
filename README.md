@@ -1,5 +1,7 @@
 # Slovné dlaždice
 
+NOVINKA !!! MULTIPLAYER ONLINE 
+
 Lokálna slovná hra na doske 15 × 15 pre 2 až 6 hráčov na jednom zariadení.
 
 ![Ukážka hry Slovné dlaždice](preview.png)
