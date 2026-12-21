@@ -59,7 +59,8 @@ const msg=t=>{$('oMsg').textContent=t};
 const topBtn=document.createElement('button');topBtn.className='secondary';topBtn.textContent='Online hra';
 const leaveBtn=document.createElement('button');leaveBtn.className='danger';leaveBtn.textContent='Opustiť online';leaveBtn.hidden=true;
 const box=document.createElement('div');box.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
-$('newGameTop').replaceWith(box);box.append(topBtn,leaveBtn,$('newGameTop')); // pôvodné tlačidlo si ponecháva svoj handler
+const newBtn=$('newGameTop'); // uložíme vopred, po odstránení zo stránky by ho $() už nenašlo
+newBtn.replaceWith(box);box.append(topBtn,leaveBtn,newBtn);
 
 const openSetup=()=>{if(!$('setup').open)$('setup').showModal()};
 
@@ -76,7 +77,7 @@ $('oCancel').onclick=()=>dlg.close();
 dlg.addEventListener('cancel',e=>{if(online&&room&&room.status==='lobby')e.preventDefault()});
 
 // "Nová hra" počas online hry najprv opýta, či chce hráč online hru opustiť
-$('newGameTop').onclick=()=>{
+newBtn.onclick=()=>{
   if(online){if(!confirm('Opustiť online hru a začať lokálnu?'))return;leave()}
   openSetup();
 };
